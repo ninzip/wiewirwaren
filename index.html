@@ -52,6 +52,22 @@ h1{color:var(--bright)}
 .cyan{color:var(--cyan)}
 .yellow{color:var(--yellow)}
 .bright{color:var(--bright)}
+5.white{color:var(--white)}
+.pink{color:var(--pink)}
+.skyblue{color:var(--skyblue)}
+.red{color:var(--red)}
+.purple{color:var(--purple)}
+.lavender{color:var(--lavender)}
+.blue{color:var(--blue)}
+.mint{color:var(--mint)}
+.lime{color:var(--lime)}
+.orange{color:var(--orange)}
+.peach{color:var(--peach)}
+.rose{color:var(--rose)}
+.magenta{color:var(--magenta)}
+.ivory{color:var(--ivory)}
+.brown{color:var(--brown)}
+.silver{color:var(--silver)}
 .rule{height:0;border:0;border-top:1px dashed var(--line);margin:6px 0 5px;}
 .entry{margin:0 0 5px;white-space:pre-wrap;}
 .entry h2{font:inherit;margin:0 0 2px;}
@@ -165,7 +181,18 @@ function block(title, lines, color){
   for(const line of lines){
     const item = document.createElement("span");
     item.className = "line";
-    item.textContent = line;
+    const parts = Array.isArray(line) ? line : [line];
+
+for (const part of parts) {
+  if (typeof part === "string") {
+    item.append(part);
+  } else {
+    const span = document.createElement("span");
+    span.textContent = part.text;
+    span.style.color = part.color;
+    item.appendChild(span);
+  }
+}
     el.appendChild(item);
   }
   output.appendChild(el);
