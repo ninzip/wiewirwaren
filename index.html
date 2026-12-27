@@ -173,8 +173,8 @@ function textLine(value, color){
 
 function block(title, lines, color){
   const el = document.createElement("section");
-  el.className = "entry";
-if (!title && color) el.classList.add(color);el.className = "entry";
+el.className = "entry";
+if (!title && color) el.classList.add(color);
   const h = document.createElement("h2");
   h.className = color || "green";
   h.textContent = "[" + title + "]";
@@ -250,16 +250,23 @@ const actions = {
   "yellow"
 ),
   "강아지": () => block("", [
-  "⡠⠐⠐⠐⠀⠀⠀⠂⠄⣀",
-  "⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠈⢂",
-  "⠈⢲⠨      ⠀⠀          ⠐⠤⠜",
-  "⠀⢸  @̷̶̷̶̷̶̷̶̷̶̷̶̷̶̷̶̷̶̧⠀⠀⠀    @̷̶̷̶̷̶̷̶̷̶̷̶̷̶̷̶̷̶̧⠀⡇",
-  "⠀  ⡄⠀⠀       ⠀⠀ᐡ⡠",
-  "⠀⠀⠑⡄⣀   ᴥ⡠⠤⠊⢢",
-  "⠀⠀⠨⣠⠀⠀⠀⠀⠀⠀⡗⠃",
-  "⠀⠀⠀⢉⠀⠀⠀⠀⠀⠀⡄",
-  "⠀⠀⠀⠀⢇⠓⠒⠊⠉⠦⠃"
-], "yellow"),
+    ".⠀⠀⠀／￣￣＼",
+    "　　/ Ｙ ･　･丶",
+    "　 /　｜　 ▼ |",
+    "　｜　｜､＿人ノ",
+    "　 ＼_ﾉ＼▶◀つ",
+    "　　 |　()三三)",
+    "　 ＜丶＿＿ノ",
+    "　　　∪ ∪"
+  ], "ivory"),
+
+  "빵": () => block("", [
+    ".　　_ ,,.,,,_",
+    "　(:(　　　..)",
+    "　 |:|・ω・ |　＜ 나는 빵이야",
+    "　 |:|　　　|",
+    "　 `''ｰ---‐´"
+  ], "peach"),
 
 "고양이": () => block("", [
   ".            ／＞　 フ",
