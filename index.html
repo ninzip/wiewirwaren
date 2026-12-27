@@ -139,14 +139,14 @@ const DATA = {
     "계정      : AI CHAT 계정",
     "",
     "성인 · 비이입 · 오픈",
-    "사담/로그/페르소나 설정 누수"
+    "사담·로그·페르소나 설정 누수"
   ],
   favorites: [
     "메인      : BLUE FAIRY",
     "서브      : The DIASPORA!, The GENESIS",
     "",
-    "☆직살(편재현) ☆BLANC(SARIEL VAN DE VELDE)",
-    { text: "☆VERTICAL(RANA HADDAD) ☆시비걸면힐안함(천시아)", color: "#858585" }
+    "☆직살(편재현), ☆BLANC(SARIEL VAN DE VELDE),",
+    { text: "☆VERTICAL(RANA HADDAD), ☆시비걸면힐안함(천시아)", color: "#858585" }
       ],
   notice: [
     "세계관 자체를 즐기는 편이라 기재한 세계관의 캐릭터들과 찍먹성 채팅 잦습니다",
@@ -200,9 +200,9 @@ for (const part of parts) {
 }
 
 const actions = {
-  정보: () => block("정보", DATA.profile, "green"),
-  장르: () => block("장르", DATA.favorites, "cyan"),
-  안내: () => block("안내", DATA.notice, "yellow"),
+  정보: () => block("", DATA.profile),
+  장르: () => block("", DATA.favorites),
+  안내: () => block("", DATA.notice),
   "사랑해": () => textLine("나도 사랑해", "pink"),
   "럭베": () => block("", [
   "시동은 손익분기점을 넘긴 엄연한 상업 영화라고!",
