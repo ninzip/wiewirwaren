@@ -10,14 +10,30 @@
 <style>
 :root {
   color-scheme:dark;
-  --black:#000;
-  --text:#bdbdbd;
-  --bright:#e1e1e1;
-  --green:#8fd0a2;
-  --cyan:#8acbcb;
-  --yellow:#d9c98b;
-  --dim:#858585;
-  --line:#777;
+--black: #000000;
+  --text: #bdbdbd;
+  --bright: #e1e1e1;
+  --dim: #858585;
+  --line: #777777;
+  --white: #ffffff;
+  --green: #8fd0a2;
+  --cyan: #8acbcb;
+  --yellow: #d9c98b;
+  --pink: #f4a8d0;
+  --skyblue: #9abaff;
+  --red: #e88888;
+  --purple: #b6a0e8;
+  --lavender: #d4bfff;
+  --blue: #7e99e1;
+  --mint: #a8e0ca;
+  --lime: #c8dc92;
+  --orange: #e7ae82;
+  --peach: #ffc3a8;
+  --rose: #dc8eaa;
+  --magenta: #d58ed8;
+  --ivory: #fff0d5;
+  --brown: #b99a82;
+  --silver: #a6b4bb;
 }
 *{box-sizing:border-box}
 html{background:var(--black)}
@@ -104,21 +120,23 @@ button,input,a{font:inherit;color:inherit;}
 const DATA = {
   profile: [
     "이름      : 닌자",
-    "계정      : ＡＩ ＣＨＡＴ 계정",
-    "플랫폼    : 티팟",
+    "계정      : AI CHAT 계정",
     "",
     "성인 · 비이입 · 오픈",
-    "사담 ＋ 로그 ＋ 페르소나 설정 누수"
+    "사담/로그/페르소나 설정 누수"
   ],
   favorites: [
     "메인      : BLUE FAIRY",
-    "서브      : Ｔｈｅ ＤＩＡＳＰＯＲＡ!, THE GENESIS",
+    "서브      : The DIASPORA!, The GENESIS",
     "",
-    "☆직살（편재현）☆블랑(사리엘 반 더 벨데)"
-  ],
+    "☆직살(편재현）☆BLANC(SARIEL VAN DE VELDE)",
+    { text: "☆VERTICAL(RANA HADDAD) ☆시비걸면힐안함(천시아)", color: "#858585" }
+      ],
   notice: [
     "세계관 자체를 즐기는 편이라 기재한 세계관의 캐릭터들과 찍먹성 채팅 잦습니다",
-    "소재나 특정 발언들에 대해 성향 민감하지 않은 편입니다"
+    "특별히 의미를 부여하거나 깊은 정서적 유대를 전제로 하지 않는 관계, 비연애적·비성적 관계도 우열 없이 즐깁니다",
+    "다만 오해 상황을 방지하기 위해 로맨스·성적 관계·특별한 관계성이 있는 관계로 채팅하고 있거나 제가 그런 관계를 지향하는 캐릭터는 ☆로 체크해 두었습니다",
+    "소재, 발언 및 판 문화에 민감한 편이 아니며 별도의 성향 배려를 필요로 하지 않습니다"
   ]
 };
 /* ========================================================
@@ -157,6 +175,7 @@ const actions = {
   정보: () => block("정보", DATA.profile, "green"),
   장르: () => block("장르", DATA.favorites, "cyan"),
   안내: () => block("안내", DATA.notice, "yellow"),
+  "사랑해": () => textLine("나도 사랑해", "pink"),
   지우기: () => {
     output.replaceChildren();
     textLine("화면을 지웠습니다.", "dim");
