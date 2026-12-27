@@ -2,84 +2,239 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="닌자의 AI 채팅 계정 소개">
+<meta name="description" content="wiewirwaren.xyz">
 <title>wie wir waren</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
 <style>
 :root {
   color-scheme:dark;
-  --background:#000;
-  --text:#b9b9b9;
-  --heading:#ddd;
+  --black:#000;
+  --text:#bdbdbd;
+  --bright:#e1e1e1;
+  --green:#8fd0a2;
+  --cyan:#8acbcb;
+  --yellow:#d9c98b;
+  --dim:#858585;
   --line:#777;
 }
-* {box-sizing:border-box;}
-body {
-  margin:0;
-  min-height:100vh;
-  padding:6px 8px;
-  background:var(--background);
-  color:var(--text);
-  font:400 11px/1.25 Galmuri11,"D2Coding","Courier New",monospace;
-  font-synthesis:none;
-  letter-spacing:0;
-  overflow-wrap:anywhere;
+*{box-sizing:border-box}
+html{background:var(--black)}
+body{
+ margin:0;padding:6px 8px 30px;min-height:100svh;
+ color:var(--text);background:var(--black);
+ font:400 11px/1.4 Galmuri11,"D2Coding","Courier New","Malgun Gothic",monospace;
+ font-synthesis:none;word-break:keep-all;overflow-wrap:anywhere;
 }
-main {width:min(100%,610px);}
-h1,h2,p,dl,dt,dd {margin:0;font:inherit;}
-h1,h2 {color:var(--heading);}
-h1 {line-height:1.25;}
-section {padding:0;margin:0;}
-hr {border:0;border-top:1px dashed var(--line);margin:7px 0 5px;}
-a {color:#c5c5c5;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;}
-a:hover,a:focus-visible {color:#fff;background:#333;}
-a:focus-visible {outline:1px dotted #bbb;outline-offset:1px;}
-::selection {background:#bbb;color:#000;}
-dl {display:grid;grid-template-columns:75px minmax(0,1fr);column-gap:3px;}
-dt::after {content:":";float:right;}
-dd {padding-left:3px;}
-@media(max-width:480px) {
-  body {padding:5px 5px;font-size:11px;}
-  dl {grid-template-columns:63px minmax(0,1fr);}
+main{width:min(100%,680px);}
+h1,p{font:inherit;margin:0}
+h1{color:var(--bright)}
+.header{margin-bottom:4px;}
+.dim{color:var(--dim)}
+.green{color:var(--green)}
+.cyan{color:var(--cyan)}
+.yellow{color:var(--yellow)}
+.bright{color:var(--bright)}
+.rule{height:0;border:0;border-top:1px dashed var(--line);margin:6px 0 5px;}
+.entry{margin:0 0 5px;white-space:pre-wrap;}
+.entry h2{font:inherit;margin:0 0 2px;}
+.entry .line{display:block;min-height:1em}
+.command-echo{color:var(--cyan);margin-top:8px;}
+.output{min-width:0;}
+.quick{display:flex;flex-wrap:wrap;gap:2px 11px;align-items:baseline;color:var(--dim);margin:0 0 5px}
+button,input,a{font:inherit;color:inherit;}
+.quick button{
+ border:0;background:transparent;padding:0;cursor:pointer;color:var(--cyan);
+ text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;
+}
+.quick button:hover,.quick button:focus-visible{background:var(--cyan);color:#000;outline:none}
+.prompt-form{display:flex;align-items:baseline;gap:5px;min-width:0;color:var(--green);}
+.prompt-form label{flex-shrink:0;white-space:nowrap;}
+.prompt-form input{
+ display:block;min-width:0;flex:1;border:0;border-radius:0;background:transparent;
+ outline:0;padding:0;margin:0;color:var(--bright);caret-color:var(--green);line-height:1.4;
+}
+.prompt-form input:focus-visible{outline:0;}
+.prompt-form input::placeholder{color:#757575;}
+.prompt-form:focus-within label{color:var(--bright);}
+.submit{
+ border:1px solid #5f7668;background:#000;padding:1px 5px;color:var(--green);cursor:pointer;flex-shrink:0;
+}
+.submit:hover,.submit:focus-visible{outline:none;background:var(--green);color:#000;}
+.info-link{color:var(--cyan);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;}
+.info-link:focus-visible{outline:1px dotted var(--cyan);outline-offset:2px;}
+::selection{background:#bdbdbd;color:#000}
+@media(max-width:480px){
+ body{padding:5px 5px 32px;}
+ .prompt-form input{font-size:16px;}
+ .quick{gap:3px 10px}
 }
 </style>
 </head>
 <body>
 <main>
-  <h1>wie wir waren</h1>
-  <p>wiewirwaren.xyz</p>
-  <hr>
-  <section>
-    <h2>[프로필]</h2>
-    <dl>
-      <dt>닉네임</dt><dd>닌자</dd>
-      <dt>성향</dt><dd>20↑ / 비이입 / CBC OPEN</dd>
-      <dt>플랫폼</dt><dd>티팟 · 유니챗</dd>
-    </dl>
-  </section>
-  <hr>
-  <section>
-    <h2>[ABOUT]</h2>
-    <p>로그와 사담 위주.</p>
-    <p>소재 가리는 것 X · 호칭 자유.</p>
-    <p>AI 생성물 전반 수용.</p>
-  </section>
-  <hr>
-  <section>
-    <h2>[FAVORITE]</h2>
-    <p><a href="https://bluefairy.heubbi.com/" target="_blank" rel="noopener noreferrer">블루페어리</a> / 휴지심 위주</p>
-    <p>직살 (HL) MAIN</p>
-    <p>시비걸면힐안함 waiting…</p>
-    <p>그 외 캐릭터는 NCP 관계 지향.</p>
-  </section>
-  <hr>
-  <section>
-    <h2>[NG]</h2>
-    <p>젠더퀴어 포함 모든 퀴어 혐오.</p>
-  </section>
-  <hr>
+  <header class="header">
+    <h1>wiewirwaren.xyz</h1>
+    <p class="dim">wie wir waren</p>
+  </header>
+  <hr class="rule">
+  <div id="output" class="output" role="log" aria-live="polite" aria-relevant="additions">
+    <p class="green">개인 기록에 접속하였습니다.</p>
+    <p>보기 : 정보 / 장르 / 안내 / 전체 / 도움말</p>
+    <noscript><p>JavaScript를 활성화하면 명령어를 사용할 수 있습니다.</p></noscript>
+  </div>
+  <hr class="rule">
+  <div class="quick" aria-label="명령어 바로 실행">
+    <button type="button" data-command="정보">[정보]</button>
+    <button type="button" data-command="장르">[장르]</button>
+    <button type="button" data-command="안내">[안내]</button>
+    <button type="button" data-command="전체">[전체]</button>
+    <button type="button" data-command="도움말">[도움말]</button>
+    <button type="button" data-command="지우기">[지우기]</button>
+  </div>
+  <form class="prompt-form" id="prompt">
+    <label for="command">명령어 &gt;</label>
+    <input id="command" name="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" aria-label="명령어 입력" placeholder="도움말">
+    <button type="submit" class="submit">입력</button>
+  </form>
 </main>
+<script>
+/* ========================================================
+   자기소개 수정: 아래 DATA 안에 있는 AAAAAA, BBBBB 문구만
+   원하는 내용으로 교체해 주세요.
+   각 따옴표 안에 한 줄씩 내용이 들어갑니다.
+======================================================== */
+const DATA = {
+  profile: [
+    "이름      : AAAAAA",
+    "성향      : BBBBB",
+    "플랫폼    : CCCCC",
+    "",
+    "DDDDDDDDDD",
+    "EEEEEEEEEE"
+  ],
+  favorites: [
+    "주력 장르 : AAAAAA",
+    "관계      : BBBBBB",
+    "",
+    "CCCCCCCCCC",
+    "DDDDDDDDDD"
+  ],
+  notice: [
+    "AAAAAA",
+    "BBBBBBBBBB",
+    "CCCCCCCCCC"
+  ]
+};
+/* ========================================================
+   아래는 명령어 처리 코드입니다. 수정할 필요 없습니다.
+======================================================== */
+const output = document.getElementById("output");
+const field = document.getElementById("command");
+const form = document.getElementById("prompt");
+const history = [];
+let historyIndex = 0;
+
+function textLine(value, color){
+  const p = document.createElement("p");
+  if(color) p.className = color;
+  p.textContent = value;
+  output.appendChild(p);
+}
+
+function block(title, lines, color){
+  const el = document.createElement("section");
+  el.className = "entry";
+  const h = document.createElement("h2");
+  h.className = color || "green";
+  h.textContent = "[" + title + "]";
+  el.appendChild(h);
+  for(const line of lines){
+    const item = document.createElement("span");
+    item.className = "line";
+    item.textContent = line;
+    el.appendChild(item);
+  }
+  output.appendChild(el);
+}
+
+function help(){
+  block("도움말", [
+    "정보     - 프로필과 자기소개",
+    "장르     - 관심 장르 및 관계",
+    "안내     - 교류 및 주의사항",
+    "전체     - 모든 정보 표시",
+    "지우기   - 출력 지우기",
+    "도움말   - 명령어 목록",
+    "",
+    "↑ / ↓    - 이전 명령어"
+  ],"yellow");
+}
+
+const actions = {
+  정보: () => block("정보", DATA.profile, "green"),
+  장르: () => block("장르", DATA.favorites, "cyan"),
+  안내: () => block("안내", DATA.notice, "yellow"),
+  전체: () => {
+    block("정보", DATA.profile, "green");
+    block("장르", DATA.favorites, "cyan");
+    block("안내", DATA.notice, "yellow");
+  },
+  도움말: help,
+  지우기: () => {
+    output.replaceChildren();
+    textLine("화면을 지웠습니다.", "dim");
+  }
+};
+
+const aliases = new Map([
+  ["profile","정보"],["about","정보"],["info","정보"],
+  ["favorite","장르"],["genre","장르"],
+  ["notice","안내"],["ng","안내"],
+  ["all","전체"],["help","도움말"],["?","도움말"],
+  ["clear","지우기"],["cls","지우기"],["초기화","지우기"]
+]);
+
+function run(raw, fromButton=false){
+  const command = raw.trim();
+  if(!command) return;
+  const key = aliases.get(command.toLowerCase()) || command;
+  history.push(command);
+  historyIndex = history.length;
+  field.value = "";
+  if(key !== "지우기") textLine("> " + command, "command-echo");
+  if(Object.prototype.hasOwnProperty.call(actions, key)) actions[key]();
+  else textLine("알 수 없는 명령어입니다. [도움말]을 입력하세요.", "dim");
+  if(!fromButton || !matchMedia("(pointer:coarse)").matches) field.focus({preventScroll:true});
+  requestAnimationFrame(()=>form.scrollIntoView({block:"nearest"}));
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  run(field.value);
+});
+document.querySelectorAll("[data-command]").forEach(button =>
+  button.addEventListener("click",() => run(button.dataset.command,true))
+);
+
+field.addEventListener("keydown",event => {
+  if(event.isComposing) return;
+  if(event.key==="ArrowUp"){
+    if(history.length===0)return;
+    event.preventDefault();
+    historyIndex=Math.max(0,historyIndex-1);
+    field.value=history[historyIndex];
+  }else if(event.key==="ArrowDown"){
+    if(history.length===0)return;
+    event.preventDefault();
+    historyIndex=Math.min(history.length,historyIndex+1);
+    field.value=history[historyIndex] || "";
+  }
+});
+
+// 접속하면 처음부터 소개가 모두 나옵니다.
+actions.전체();
+</script>
 </body>
 </html>
