@@ -81,7 +81,6 @@ button,input,a{font:inherit;color:inherit;}
   <hr class="rule">
   <div id="output" class="output" role="log" aria-live="polite" aria-relevant="additions">
     <p class="green">개인 기록에 접속하였습니다.</p>
-    <p>보기 : 정보 / 장르 / 안내 / 전체 / 도움말</p>
     <noscript><p>JavaScript를 활성화하면 명령어를 사용할 수 있습니다.</p></noscript>
   </div>
   <hr class="rule">
@@ -89,13 +88,11 @@ button,input,a{font:inherit;color:inherit;}
     <button type="button" data-command="정보">[정보]</button>
     <button type="button" data-command="장르">[장르]</button>
     <button type="button" data-command="안내">[안내]</button>
-    <button type="button" data-command="전체">[전체]</button>
-    <button type="button" data-command="도움말">[도움말]</button>
     <button type="button" data-command="지우기">[지우기]</button>
   </div>
   <form class="prompt-form" id="prompt">
     <label for="command">명령어 &gt;</label>
-    <input id="command" name="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" aria-label="명령어 입력" placeholder="도움말">
+    <input id="command" name="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" aria-label="명령어 입력" placeholder="">
     <button type="submit" class="submit">입력</button>
   </form>
 </main>
@@ -159,29 +156,10 @@ function block(title, lines, color){
   output.appendChild(el);
 }
 
-function help(){
-  block("도움말", [
-    "정보     - 프로필과 자기소개",
-    "장르     - 관심 장르 및 관계",
-    "안내     - 교류 및 주의사항",
-    "전체     - 모든 정보 표시",
-    "지우기   - 출력 지우기",
-    "도움말   - 명령어 목록",
-    "",
-    "↑ / ↓    - 이전 명령어"
-  ],"yellow");
-}
-
 const actions = {
   정보: () => block("정보", DATA.profile, "green"),
   장르: () => block("장르", DATA.favorites, "cyan"),
   안내: () => block("안내", DATA.notice, "yellow"),
-  전체: () => {
-    block("정보", DATA.profile, "green");
-    block("장르", DATA.favorites, "cyan");
-    block("안내", DATA.notice, "yellow");
-  },
-  도움말: help,
   지우기: () => {
     output.replaceChildren();
     textLine("화면을 지웠습니다.", "dim");
@@ -189,11 +167,16 @@ const actions = {
 };
 
 const aliases = new Map([
-  ["profile","정보"],["about","정보"],["info","정보"],
-  ["favorite","장르"],["genre","장르"],
-  ["notice","안내"],["ng","안내"],
-  ["all","전체"],["help","도움말"],["?","도움말"],
-  ["clear","지우기"],["cls","지우기"],["초기화","지우기"]
+  ["profile", "정보"],
+  ["about", "정보"],
+  ["info", "정보"],
+  ["favorite", "장르"],
+  ["genre", "장르"],
+  ["notice", "안내"],
+  ["ng", "안내"],
+  ["clear", "지우기"],
+  ["cls", "지우기"],
+  ["초기화", "지우기"]
 ]);
 
 function run(raw, fromButton=false){
@@ -205,7 +188,7 @@ function run(raw, fromButton=false){
   field.value = "";
   if(key !== "지우기") textLine("> " + command, "command-echo");
   if(Object.prototype.hasOwnProperty.call(actions, key)) actions[key]();
-  else textLine("알 수 없는 명령어입니다. [도움말]을 입력하세요.", "dim");
+  else textLine("알 수 없는 명령어입니다.", "dim");
   if(!fromButton || !matchMedia("(pointer:coarse)").matches) field.focus({preventScroll:true});
   requestAnimationFrame(()=>form.scrollIntoView({block:"nearest"}));
 }
@@ -233,8 +216,6 @@ field.addEventListener("keydown",event => {
   }
 });
 
-// 접속하면 처음부터 소개가 모두 나옵니다.
-actions.전체();
 </script>
 </body>
 </html>
