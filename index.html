@@ -119,6 +119,7 @@ button,input,a{font:inherit;color:inherit;}
     <button type="button" data-command="정보">[정보]</button>
     <button type="button" data-command="장르">[장르]</button>
     <button type="button" data-command="안내">[안내]</button>
+    <button type="button" data-command="관계">[관계]</button>
     <button type="button" data-command="지우기">[지우기]</button>
   </div>
   <form class="prompt-form" id="prompt">
@@ -143,17 +144,46 @@ const DATA = {
   ],
   favorites: [
     "메인      : BLUE FAIRY",
-    "서브      : The DIASPORA!, The GENESIS",
+    "☆직살(편재현), 건전한닉네임28(권하선),
+    { text: "☆시비걸면힐안함(천시아)", color: "#858585" }
     "",
-    "☆직살(편재현), ☆BLANC(SARIEL VAN DE VELDE),",
-    { text: "☆VERTICAL(RANA HADDAD), ☆시비걸면힐안함(천시아)", color: "#858585" }
+    "서브1     : The DIASPORA!",
+    "DOLLAR(AIDAR HAN),
+    { text: "☆VERTICAL(RANA HADDAD), color: "#858585" }
       ],
+    "",
+    "서브2     : The GENESIS",
+    "☆BLANC(SARIEL VAN DE VELDE),",
+
   notice: [
-    "세계관 자체를 즐기는 편이라 기재한 세계관의 캐릭터들과 찍먹성 채팅 잦습니다",
+    "세계관 자체를 즐기는 편이라 기재한 세계관의 캐릭터들과 채팅 잦습니다",
     "특별히 의미를 부여하거나 깊은 정서적 유대를 전제로 하지 않는 관계, 비연애적·비성적 관계도 우열 없이 즐깁니다",
-    "다만 오해 상황을 방지하기 위해 로맨스·성적 관계·특별한 관계성을 전제로 채팅하고 있거나 (미실장이더라도) 추후 그러한 관계로 채팅할 의향이 있는 캐릭터는 이름 앞에 ☆ 붙여 기재해 두었습니다",
+    "다만 오해 상황을 방지하기 위해 로맨스·성적 관계·특별한 관계성을 전제로 채팅하고 있거나 (미실장이더라도) 추후 그러한 관계로 채팅할 의향이 있는 캐릭터는 징르 란에 이름 앞에 ☆ 붙여 기재해 두었습니다",
     "소재, 발언 및 판 문화에 민감한 편이 아니며 별도의 성향 배려를 필요로 하지 않습니다"
   ]
+  relationships: [
+    { text: "BLUE FAIRY", color: "var(--cyan)" },
+    "",
+    "공주(OC) ↔ ☆직살",
+    "관계명 : 한편",
+    "관계성 : 미적 취향을 숨기는 남자와 그 취향의 구현체인 여자",
+    "",
+    "공주(OC) ↔ 건전한닉네임28",
+    "관계명 : 08",
+    "관계성 : 인생 즐겜 모드 공주님과 인생 즐겜 모드 양아치",
+    "",
+    { text: "The DIASPORA!", color: "var(--cyan)" },
+    "",
+    "PILCROW(OC) ↔ DOLLAR",
+    "관계명 : PILLAR",
+    "관계성 : 정가의 기록원과 싯가의 해커",
+    "",
+    { text: "The GENESIS", color: "var(--cyan)" },
+    "",
+    "STADT(OC) ↔ ☆BLANC",
+    "관계명 : GG",
+    "관계성 : 실 한 올도 놓지 못하는 남자와 인편에 미련 없는 여자"
+  ],
 };
 /* ========================================================
    아래는 명령어 처리 코드입니다. 수정할 필요 없습니다.
@@ -217,6 +247,7 @@ const actions = {
   정보: () => block("", DATA.profile),
   장르: () => block("", DATA.favorites),
   안내: () => block("", DATA.notice),
+  관계: () => block("", DATA.relationships),
     "본계": () => {
     textLine("성향 글 읽어 보시고 괜찮으시다면 언제든 연결 OK");
     showLinks([
