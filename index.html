@@ -199,8 +199,7 @@ for (const part of parts) {
   output.appendChild(el);
 }
 
-const actions = {
-  function showLinks(links) {
+function showLinks(links) {
   for (const [name, url] of links) {
     const p = document.createElement("p");
     const a = document.createElement("a");
@@ -213,6 +212,8 @@ const actions = {
     output.appendChild(p);
   }
 }
+
+const actions = {
   정보: () => block("", DATA.profile),
   장르: () => block("", DATA.favorites),
   안내: () => block("", DATA.notice),
