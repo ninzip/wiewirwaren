@@ -200,28 +200,30 @@ for (const part of parts) {
 }
 
 const actions = {
+  function showLinks(links) {
+  for (const [name, url] of links) {
+    const p = document.createElement("p");
+    const a = document.createElement("a");
+    a.textContent = name;
+    a.href = url;
+    a.className = "info-link";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    p.appendChild(a);
+    output.appendChild(p);
+  }
+}
   정보: () => block("", DATA.profile),
   장르: () => block("", DATA.favorites),
   안내: () => block("", DATA.notice),
     "본계": () => {
-    const links = [
-      ["성향 글 읽어 보시고 괜찮으시다면 언제든 연결 OK"],
+    textLine("성향 글 읽어 보시고 괜찮으시다면 언제든 연결 OK");
+    showLinks([
       ["@anrikoibito", "https://x.com/anrikoibito"],
       ["성향 글", "https://ninzip.github.io/"]
-    ];
-
-    for (const [name, url] of links) {
-      const p = document.createElement("p");
-      const a = document.createElement("a");
-      a.textContent = name;
-      a.href = url;
-      a.className = "info-link";
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      p.appendChild(a);
-      output.appendChild(p);
-    }
+    ]);
   },
+  
   "사랑해": () => textLine("나도 사랑해", "pink"),
   "럭베": () => block("", [
   "시동은 손익분기점을 넘긴 엄연한 상업 영화라고!",
