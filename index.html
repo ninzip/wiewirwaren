@@ -203,6 +203,25 @@ const actions = {
   정보: () => block("", DATA.profile),
   장르: () => block("", DATA.favorites),
   안내: () => block("", DATA.notice),
+    "본계": () => {
+    const links = [
+      ["성향 글 읽어 보시고 괜찮으시다면 언제든 연결 OK"],
+      ["@anrikoibito", "https://x.com/anrikoibito"],
+      ["성향 글", "https://ninzip.github.io/"]
+    ];
+
+    for (const [name, url] of links) {
+      const p = document.createElement("p");
+      const a = document.createElement("a");
+      a.textContent = name;
+      a.href = url;
+      a.className = "info-link";
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      p.appendChild(a);
+      output.appendChild(p);
+    }
+  },
   "사랑해": () => textLine("나도 사랑해", "pink"),
   "럭베": () => block("", [
   "시동은 손익분기점을 넘긴 엄연한 상업 영화라고!",
@@ -234,9 +253,11 @@ const actions = {
   "쓰담": () => textLine("(*´꒳`*) 더!", "mint"),
   "안아줘": () => textLine("(づ｡◕‿‿◕｡)づ", "peach"),
   "안녕": () => textLine("안녕! 닌자입니당", "cyan"),
-  "안녕": () => textLine("안녕하세요 ㅎ.ㅎ", "cyan"),
+  "안녕하세요": () => textLine("안녕하세요 ㅎ.ㅎ", "cyan"),
   "잘자": () => textLine("잘 자~ ☽ Zzz...", "lavender"),
   "바보": () => textLine("니가 더!", "red"),
+  "트친": () => textLine("내가 진짜 아랑하지...", "orange"),
+  "트친소": () => textLine("그냥 먼저 팔로우 주세요! ^-^", "orange"),
   "메롱": () => textLine("메롱메롱메롱메롱", "red"),
     "닌자": () => textLine("맞습니다 제가 바로 닌자", "lavender"),
   "세타": () => textLine("맞습니다 제가 바로 세타", "lavender"),
