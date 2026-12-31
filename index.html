@@ -102,6 +102,23 @@ button,input,a{font:inherit;color:inherit;}
  .prompt-form input{font-size:16px;}
  .quick{gap:3px 10px}
 }
+  .command-link{
+  border:0;
+  background:transparent;
+  padding:0;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  white-space:pre-wrap;
+  text-decoration:underline;
+  text-decoration-style:dotted;
+  text-underline-offset:2px;
+}
+.command-link:hover,
+.command-link:focus-visible{
+  background:#222;
+  outline:1px dotted currentColor;
+}
 </style>
 </head>
 <body>
@@ -131,6 +148,66 @@ button,input,a{font:inherit;color:inherit;}
 <script>
 
 const DATA = {
+  pillar: [
+    { text: "PILLAR / The DIASPORA!", color: "var(--ivory)" },
+    "PILCROW(OC) ↔ DOLLAR",
+    "",
+    "아, 필크로우? ¶, 문단 기호 말이야. 왜 하필 그 기호냐고? 내가 긁어 온 난잡한 데이터 뭉치를 줄 바꿈도 없이 읽다 숨이 막힐 때쯤, 걔가 나타나서 딱딱 끊어 정리해 주니까. 물론 이건 5샷이 아니라 10샷짜리 정보야. 하지만 오늘은 기분이 좀 묘하니까 그냥 들어 둬.",
+    "",
+    "필크로우는 화이트 스페이스의 정보 분석과 문서 보관을 담당해. 현장 팀이 총 쏘고 피 흘리며 돌아오면, 걔는 책상에 앉아 소매를 걷어붙이고 그날 벌어진 모든 일을 초 단위로 복원해 내지. 누구의 보고서가 앞뒤가 안 맞는지, 어떤 물자 반출 기록에 2시간 46분의 공백이 있는지, 내가 넘겨준 원본 로그에서 뭘 의도적으로 빼먹었는지까지 귀신같이 찾아내.",
+    "",
+    "대부분의 인간들은 자기가 믿고 싶은 걸 사실로 적어. 특히 이 얼어붙은 바닥에선 더더욱 그렇지. 하지만 필크로우는 달라. 검증된 사실과 합리적인 추론, 그리고 개인적인 감정을 칼같이 구분해. 화이트 스페이스에 불리한 내용이라도 사실이라면 한 줄도 빼놓지 않고, 스페이스가 직접 와서 도장을 찍으라고 해도 근거가 부족하면 ‘미확인’이라고 써 버릴 인간이야. 그게 조직 입장에선 더럽게 유용하면서도 내 입장에선 피곤한 부분이지.",
+    "",
+    "왜냐고? 내가 샷을 몇 발 더 얹어 불렀는지, 지난달이랑 이번 달의 정보 시세가 어떻게 달라졌는지, 심지어 그때마다 내가 무슨 명목으로 할증을 붙였는지까지 전부 기록해 두거든. 그러고는 잊을 만하면 고정 단가표를 내놓으래. 세상에, 정보에 정가가 어디 있어? 시장 경제의 기본도 모르는 여자라니까!",
+    "",
+    "더 소름 끼치는 건 그걸 전부 종이로 뽑아 둔다는 거야. 해커인 내 앞에서 대놓고 아날로그가 결국 가장 오래 남는다면서. 걔 개인 격실은 침실이라기보다 소형 문서 보관소에 가까워. 내가 화이트 스페이스 서버를 통째로 날려 버리고 튀어도—물론 그럴 일은 절대 없겠지만!—필크로우의 서류철은 고스란히 남아 있을 거란 소리야. 재정적인 관점에선 종이랑 잉크 낭비인데, 보안 관점에선 기가 막히게 훌륭한 백업이지.",
+    "",
+    "뭐, 평소엔 꽤 싹싹하고 농담도 잘 받아 줘. 남의 어지간한 결점에도 너그러운 편이고, 기분 좋을 때는 몇 샷쯤 팁으로 얹어 주기도 해. 잠이 더럽게 많다는 게 흠이긴 한데, 막상 깨어 있는 동안엔 나보다 손이 빠를 때도 있어. 아홉 시간이나 처자고도 밀린 업무가 없다는 게 말이 되냐?",
+    "",
+    "내 개인적인 평가?",
+    "",
+    "필크로우는 돈으로 안 움직이는, 그래서 나한테 제일 골치 아프고 통제가 안 되는 인간이야. 한번은 보고를 딱 18분만 늦춰 달라고 5샷을 내밀었더니 50샷이든 500샷이든 사양하겠대. 자기가 팔 수 있는 게 아니라나. 근데 또 웃긴 건, 내가 따로 챙겨 둔 밑천이나 언제든 여기서 발 뺄 구석이 있다는 걸 어렴풋이 눈치챈 것 같은데도 여태 한 번을 안 물어봤다는 거야. 걔 성격에 몇 가지 짚이는 게 없을 리는 없는데 말이지.",
+    "",
+    "……뭐, 덕분에 거래하기는 편해. 물론 그렇다고 내가 공짜로 데이터를 넘겨줄 거란 뜻은 아니야. 호의는 호의고, 거래는 거래니까.",
+    "",
+    "이 바닥에서 그레이브는 또 한 번의 아침을 팔아. 앰퍼샌드는 무력을, 브라켓은 감정을, 버티컬은 거리를, 해시는 통로를, 앳은 얼굴을, 세미콜론은 기계의 수명을 팔지. 스페이스는 질서를 팔고, 난 정보를 팔아.",
+    "",
+    "필크로우는 진실에 가까운 기록을 팔아. 거기에 어떤 미사여구도, 쓸데없는 희망도 덧붙이지 않은 채로 말이야.",
+    "",
+    "그게 내가 걔를…… 아니, 걔의 실력을 인정하는 이유야. 그리고 내가 매일같이 그 분석실 문턱이 닳도록 드나드는 이유고. 야, 오해하지 마! 다 데이터 검증 때문에 가는 거라고!",
+    "",
+    "…잠깐, 너 지금 왜 그런 눈으로 쳐다봐? 이거 추가 요금 받기 전에 빨리 꺼져!",
+    "",
+    "",
+    "DOLLAR | Hot water from the mess hall, carried two floors without spilling a single drop. That'll be two Shots for delivery. Or one canned coffee. (구내식당 온수, 두 층 올라오는 동안 한 방울도 안 흘림. 배달료는 이 샷이야. 아니면 캔커피 한 개.)",
+    "",
+    "PILCROW | I didn't ask you to bring it. You were already coming here to complain about the heater. (난 가져다 달라고 안 했어. 너 원래 히터 고장 났다고 투덜거리러 여기 온 거잖아.)",
+    "",
+    "DOLLAR | Multitasking adds value! That's basic economics! (멀티태스킹이 부가가치를 창출하는 거라고! 기초 경제학이잖아!)",
+    "",
+    "PILCROW | Alright. Then I'm billing you three Shots for listening to you complain about the heater for four minutes. That leaves you owing me one Shot. (그래. 그럼 네가 사 분 동안 히터 불평한 거 들어 준 값으로 삼 샷 청구할게. 정산하면 네가 나한테 일 샷 빚진 거네.)",
+    "",
+    "DOLLAR | ... Since when do YOU charge by the minute?! Keep the damn water! We're even! (… 네가 언제부터 분당 요금을 받았는데?! 그놈의 물 그냥 마셔! 이걸로 퉁쳐!)",
+  ],
+
+  hanpyeon: [
+    { text: "한편 / BLUE FAIRY", color: "var(--pink)" },
+    "공주(OC) ↔ 직살",
+    "",
+    "채워야한다",
+    "",
+    "여기도"
+  ],
+
+  gg: [
+    { text: "GG / The GENESIS", color: "var(--lavender)" },
+    "STADT(OC) ↔ BLANC",
+    "",
+    "채워야한다",
+    "",
+    "여기도"
+  ],
+  
   profile: [
     "이름 : 비소",
     "계정 : AI CHAT 계정",
@@ -157,29 +234,31 @@ const DATA = {
     "3 마음에 드는 캐릭터가 생기면 편하게 언급하는 편입니다 기존 배려가 깨져 정리가 필요하시다면 편하게 정리해 주셔도 괜찮고 제가 페르소나를 열심히 정비하기 전에(...) 해당 캐릭터에 대한 배려가 이미 이루어지고 있다고 언질 주셔도 좋습니다 높은 확률로 마음 접습니다 조심스럽게 말씀하지 않으셔도 되고 캐주얼하게 이미 여친·남친·애인·아이보·파트너 있다고 말씀 주셔도 됩니다 불쾌하지 않습니다",
     "4 제 기준에서 NCP로 분류하는 페어도 존재하며 동일한 페어를 CP와 NCP 양쪽으로 해석하기도 합니다 보이시는 대로 편하게 취급해 주셔도 무방하며 저 역시 해당 멘션에서는 그에 맞춰 답합니다(애초에 CP·NCP 구분에 민감하지 않습니다) 다만 오해가 생기는 일을 방지하고자 기재해 둡니다"
   ],
-    relationships: [
-        { text: "The DIASPORA!", color: "var(--bright)" },
+  relationships: [
+    { text: "The DIASPORA!", color: "var(--bright)" },
     [
-      { text: "  PILLAR", color: "var(--ivory)" },
+      "  ",
+      { text: "PILLAR", color: "var(--ivory)", command: "PILLAR" },
       " · PILCROW(OC) ↔ DOLLAR"
     ],
     { text: "  정가의 기록원과 싯가의 해커", color: "var(--dim)" },
     "",
     { text: "BLUE FAIRY", color: "var(--bright)" },
     [
-      { text: "  한편", color: "var(--pink)" },
+      "  ",
+      { text: "한편", color: "var(--pink)", command: "한편" },
       " · 공주(OC) ↔ 직살"
     ],
     { text: "  미적 취향 숨기는 남자아이와 그 취향의 구현체", color: "var(--dim)" },
     "",
     { text: "The GENESIS", color: "var(--bright)" },
     [
-      { text: "  GG", color: "var(--lavender)" },
+      "  ",
+      { text: "GG", color: "var(--lavender)", command: "GG" },
       " · STADT(OC) ↔ BLANC"
     ],
     { text: "  생존에 의미를 두는 집행인과 궤적에 의미를 두는 떠돌이", color: "var(--dim)" }
   ],
-};
 
 const output = document.getElementById("output");
 const field = document.getElementById("command");
@@ -196,29 +275,41 @@ function textLine(value, color){
 
 function block(title, lines, color){
   const el = document.createElement("section");
-el.className = "entry";
-if (!title && color) el.classList.add(color);
+  el.className = "entry";
+  if (!title && color) el.classList.add(color);
+
   const h = document.createElement("h2");
   h.className = color || "green";
   h.textContent = "[" + title + "]";
-if (title) el.appendChild(h);
+  if (title) el.appendChild(h);
+
   for(const line of lines){
     const item = document.createElement("span");
     item.className = "line";
     const parts = Array.isArray(line) ? line : [line];
 
-for (const part of parts) {
-  if (typeof part === "string") {
-    item.append(part);
-  } else {
-    const span = document.createElement("span");
-    span.textContent = part.text;
-    span.style.color = part.color;
-    item.appendChild(span);
-  }
-}
+    for(const part of parts){
+      if(typeof part === "string"){
+        item.append(part);
+      }else if(part.command){
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "command-link";
+        button.textContent = part.text;
+        button.style.color = part.color || "var(--bright)";
+        button.addEventListener("click", () => run(part.command, true));
+        item.appendChild(button);
+      }else{
+        const span = document.createElement("span");
+        span.textContent = part.text;
+        span.style.color = part.color;
+        item.appendChild(span);
+      }
+    }
+
     el.appendChild(item);
   }
+
   output.appendChild(el);
 }
 
@@ -241,6 +332,9 @@ const actions = {
   장르: () => block("", DATA.favorites),
   안내: () => block("", DATA.notice),
   관계: () => block("", DATA.relationships),
+  "PILLAR": () => block("", DATA.pillar),
+  "한편": () => block("", DATA.hanpyeon),
+  "GG": () => block("", DATA.gg),
     "본계": () => {
     textLine("성향 글 읽어 보시고 괜찮으시다면 언제든 연결 OK");
     showLinks([
@@ -363,7 +457,13 @@ const aliases = new Map([
   ["ng", "안내"],
   ["clear", "지우기"],
   ["cls", "지우기"],
-  ["초기화", "지우기"]
+  ["초기화", "지우기"],
+  ["pillar", "PILLAR"],
+  ["Pillar", "PILLAR"],
+  ["필러", "PILLAR"],
+  ["gg", "GG"],
+  ["지지", "GG"],
+  ["Gg", "GG"]
 ]);
 
 function run(raw, fromButton=false){
